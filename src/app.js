@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 
 import userRoutes from "./routes/user.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
+import adminAuthRoutes from "./routes/adminAuth.js";
 
 dotenv.config();
 
@@ -14,6 +15,9 @@ app.use(express.json());
 
 // Routes
 app.use("/api/users", userRoutes);
+
+// Admin Routes
+app.use("/api/admin", adminAuthRoutes);
 
 // Error middleware
 app.use(errorHandler);
