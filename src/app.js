@@ -5,6 +5,11 @@ import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import adminAuthRoutes from "./routes/adminAuth.js";
+import seoRoutes from "./routes/seo.routes.js";
+// server.js or app.js
+
+import homePageRoutes from "./routes/homepage.routes.js";
+
 
 dotenv.config();
 
@@ -15,6 +20,8 @@ app.use(express.json());
 
 // Routes
 app.use("/api/users", userRoutes);
+app.use("/api/seo", seoRoutes);
+app.use("/api/home-page", homePageRoutes);
 
 // Admin Routes
 app.use("/api/admin", adminAuthRoutes);
